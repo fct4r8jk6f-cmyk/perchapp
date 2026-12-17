@@ -243,6 +243,21 @@
   .land-track{display:flex;height:100%;transition:transform .4s cubic-bezier(.4,0,.2,1);}
   .land-panel{min-width:100%;height:100%;display:flex;flex-direction:column;padding:60px 30px 30px;position:relative;}
   .land-1{background:linear-gradient(160deg,#FF8A6B 0%,#FF77A0 45%,#A57BFF 100%);}
+  /* landing hero: a table of five, one open seat (yours) */
+  .land-1{overflow:hidden;}
+  .land-1::before{content:"";position:absolute;inset:-20% -30% auto;height:70%;background:radial-gradient(closest-side,rgba(255,255,255,.28),transparent);pointer-events:none;}
+  .land-table{position:absolute;left:50%;top:10%;width:230px;height:230px;margin-left:-115px;}
+  .lt-ring{position:absolute;inset:0;border-radius:50%;border:1.5px dashed rgba(255,255,255,.35);animation:ltSpin 60s linear infinite;}
+  .lt-disc{position:absolute;inset:58px;border-radius:50%;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(6px);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 18px 40px rgba(90,30,80,.18);}
+  .land-table .lt-seat{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;border:2px solid rgba(255,255,255,.85);box-shadow:0 10px 24px rgba(80,20,70,.25);overflow:hidden;
+    transform:rotate(var(--a)) translateY(-115px) rotate(calc(-1 * var(--a)));animation:ltBob 4.5s ease-in-out infinite;animation-delay:calc(var(--a) / 72deg * -0.9s);}
+  .lt-open{background:rgba(255,255,255,.14);border-style:dashed;color:#fff;font:600 22px/42px 'Hanken Grotesk',sans-serif;text-align:center;animation:ltBob 4.5s ease-in-out infinite,ltPulse 2.4s ease-in-out infinite;}
+  #s-landing{container-type:size;}
+  @container (max-height:780px){ .land-table{scale:.72;top:1%;} }
+  @container (max-height:680px){ .land-table{scale:.56;top:-3%;} }
+  @keyframes ltSpin{to{transform:rotate(360deg)}}
+  @keyframes ltBob{0%,100%{translate:0 0}50%{translate:0 -6px}}
+  @keyframes ltPulse{0%,100%{box-shadow:0 0 0 0 rgba(255,255,255,.45)}50%{box-shadow:0 0 0 10px rgba(255,255,255,0)}}
   .land-wordmark{font-family:'Fraunces',serif;font-weight:700;font-size:64px;letter-spacing:-2px;color:#fff;}
   .land-dots{display:flex;gap:8px;justify-content:center;margin-top:auto;}
   .land-dot{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.4);transition:all .25s;cursor:pointer;padding:0;border:none;}
@@ -309,7 +324,7 @@
   #s-result{justify-content:center;align-items:center;text-align:center;padding:0;}
   .reveal-bg{position:absolute!important;inset:0;z-index:0;opacity:0;transition:opacity .6s;}
   .reveal-bg.on{opacity:1;}
-  .reveal-inner{position:relative;z-index:2;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px 22px;overflow-y:auto;}
+  .reveal-inner{position:relative;z-index:2;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:safe center;text-align:center;padding:24px 22px 150px;overflow-y:auto;}
   .reveal-inner::-webkit-scrollbar{width:0;}
   .arch-emoji{font-size:74px;margin-bottom:10px;filter:drop-shadow(0 10px 24px rgba(0,0,0,.4));animation:floatUp .4s ease-out both;}
   .arch-name{font-family:'Fraunces',serif;font-weight:700;font-size:32px;letter-spacing:-.6px;color:#fff;animation:floatUp .4s .08s ease-out both;}
@@ -780,6 +795,9 @@
   [class*="g-"]{position:relative;}
   [class*="g-"]::after{border-radius:inherit;}
   [class*="g-"] > *{position:relative;z-index:2;}
+  /* "bg-blobs" also matches [class*="g-"]: keep the ambient layer fixed and out of the page flow */
+  .bg-blobs.bg-blobs{position:fixed;}
+  .bg-blobs.bg-blobs > .blob{position:absolute;z-index:auto;}
 
   /* ===== RESPONSIVE — full-bleed mobile ===== */
   @media (max-width:880px){
@@ -792,6 +810,11 @@
     .bottomnav{padding-bottom:max(16px,env(safe-area-inset-bottom));}
   }
   @media (max-width:400px){.nav-item{font-size:11px;}.nav-item .ni-ic{font-size:20px;}}
+  /* desktop on short screens (laptops): scale the whole phone so it never crops */
+  @media (min-width:881px) and (max-height:930px){ body{padding:20px;} .phone{zoom:.92;} }
+  @media (min-width:881px) and (max-height:850px){ .phone{zoom:.84;} }
+  @media (min-width:881px) and (max-height:780px){ .phone{zoom:.8;} }
+  @media (min-width:881px) and (max-height:700px){ .phone{zoom:.72;} }
 </style>
 </head>
 <body>
@@ -831,6 +854,14 @@
       <section class="screen fade" id="s-landing">
         <div class="land-track" id="landTrack">
           <div class="land-panel land-1">
+            <div class="land-table" aria-hidden="true">
+              <div class="lt-ring"></div><div class="lt-disc"></div>
+              <span class="lt-seat g-spark" style="--a:0deg"></span>
+              <span class="lt-seat g-wavelength" style="--a:72deg"></span>
+              <span class="lt-seat g-anchor" style="--a:144deg"></span>
+              <span class="lt-seat g-connector" style="--a:216deg"></span>
+              <span class="lt-seat lt-open" style="--a:288deg">+</span>
+            </div>
             <div style="margin-top:auto"></div>
             <div class="land-wordmark">Perch</div>
             <div class="display h1" style="color:#fff;margin-top:20px" data-i18n-html="land_headline">Meet your people,<br>doing something real.</div>
@@ -2237,6 +2268,8 @@
     const t=e.target.closest("[data-go]"); if(t){
       const id=t.getAttribute("data-go");
       const isNav=t.classList.contains("nav-item");
+      // flow-map shortcuts to group screens: preview this week's Perch Thursday group instead of an empty state
+      if(t.closest("#flowmap") && ["groupdetail","joined","chat"].includes(id) && !state.chosenGroup){ state.chosenGroup=makeGroups()[0]; }
       // U4: decide which chat view to show before navigating
       if(id==="chat"){
         if(isNav){ state.chatViewGroup=null; }
