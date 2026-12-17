@@ -43,6 +43,7 @@ Or just open `index.html` in a browser. It also installs as a PWA (manifest + ic
 
 | Path | Purpose |
 |---|---|
+| `type/` | **Social type quiz**: a standalone, bilingual quiz page (`type/index.html`) that leads to the paid type report. Checkout links live in `type/config.js`. The report content is not in this repo. |
 | `index.html` | The entire demo — styles, markup, data, and logic (~4.3k lines) |
 | `manifest.json`, `icon.svg`, `icon-*.png` | PWA install support |
 | `supabase/` | The real backend, ready to run — `migrations/0001_init.sql` (thin-slice schema + RLS + cap/join/check-in functions, one paste into Supabase) |
